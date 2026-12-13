@@ -3,45 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Search a local collection of Python code snippets.">
-  <title>Semantic Code Search</title>
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Search Python code by describing what it does. Explore 9,403 snippets with Semantic Code Search.">
+  <title>Semantic Code Search — Find code by intent</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand-mark" aria-hidden="true">&lt;/&gt;</div>
-    <div>
-      <p class="eyebrow">YOUR LOCAL CODE LIBRARY</p>
-      <h1>Semantic Code Search</h1>
-    </div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Semantic Code Search home">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M14 12 7 20l7 8M26 12l7 8-7 8M23 9l-6 22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">semantic<span>search</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-dot"></span> CODE INTELLIGENCE <span class="topbar-divider">/</span> PYTHON</div>
+    <nav class="topbar-actions" aria-label="Main navigation">
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="api-link" href="/docs" target="_blank" rel="noopener noreferrer">API docs <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
-  <main class="page">
-    <section class="intro">
-      <h2>Find code by describing what it does</h2>
-      <p>Search Python functions in the Requests, Flask, and scikit-learn repositories.</p>
+  <main class="page-shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-spark">✳</span> SEARCH CODE BY INTENT <span class="beta-pill">BETA</span></div>
+        <h1 id="hero-title">Find the right code.<br><span>Just describe what it does.</span></h1>
+        <p class="hero-description">Skip the digging. Search real Python implementations from popular open source libraries with a question in your own words.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orbit-core"><span>&lt;/&gt;</span></div>
+        <div class="float-chip chip-one"><span class="chip-spark">✳</span> meaning</div>
+        <div class="float-chip chip-two"><span class="chip-bracket">{ }</span> code</div>
+        <div class="float-chip chip-three">⌁&nbsp; match</div>
+      </div>
     </section>
 
-    <form id="search-form" class="search-form">
-      <label class="visually-hidden" for="query">Describe the code you need</label>
-      <input id="query" name="q" type="search" minlength="2" maxlength="300"
-        placeholder="For example: remove duplicates from a list" autocomplete="off" required>
-      <button id="search-button" type="submit">Search</button>
-    </form>
-    <p class="hint">Try: “loop through array elements” or “find the maximum value”.</p>
+    <section class="search-section" aria-label="Search code">
+      <form id="search-form" class="search-form">
+        <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <label class="visually-hidden" for="query">Describe the code you need</label>
+        <input id="query" name="q" type="search" minlength="2" maxlength="300" placeholder="What are you trying to build? Try “remove duplicates from a list”…" autocomplete="off" required>
+        <kbd class="shortcut-hint" aria-hidden="true">⌘ K</kbd>
+        <button id="search-button" type="submit"><span>Search snippets</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+      </form>
+      <div class="search-underbar">
+        <div class="suggestions-label">TRY A SEARCH</div>
+        <div class="suggestion-list">
+          <button type="button" class="suggestion" data-query="remove duplicates from a list"><span>↗</span> remove duplicates from a list</button>
+          <button type="button" class="suggestion" data-query="loop through array elements"><span>↗</span> loop through array elements</button>
+          <button type="button" class="suggestion" data-query="find the maximum value"><span>↗</span> find the maximum value</button>
+        </div>
+        <div class="search-count"><span class="count-dot"></span><span id="corpus-info">Loading index…</span></div>
+      </div>
+    </section>
 
-    <div id="status" class="status" role="status" aria-live="polite">
-      Search is ready when the server starts.
+    <div class="dashboard-grid">
+      <section class="results-panel" aria-label="Search results">
+        <div class="panel-heading">
+          <div>
+            <div class="section-label"><span class="label-mark"></span> DISCOVERY</div>
+            <h2 id="results-heading">Your next answer is in the code.</h2>
+          </div>
+          <div class="result-status" id="result-status"><span class="status-indicator"></span><span id="status-text">Ready to search</span></div>
+        </div>
+        <div id="status" class="visually-hidden" role="status" aria-live="polite">Search is ready when the server starts.</div>
+        <div id="results" class="results" aria-live="polite">
+          <div class="welcome-card">
+            <div class="welcome-graphic" aria-hidden="true"><span class="welcome-orbit"></span><span class="welcome-glyph">⌕</span><span class="welcome-star">✳</span></div>
+            <div class="welcome-copy">
+              <p class="welcome-kicker">A BETTER WAY TO EXPLORE CODE</p>
+              <h3>Start with a question.</h3>
+              <p>Describe the behavior you need. We’ll surface relevant snippets and link you straight to the original source.</p>
+            </div>
+            <div class="welcome-shortcut"><span>TIP</span> Press <kbd>/</kbd> to search</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="insights-panel" id="how-it-works" aria-label="Search collection details">
+        <div class="insights-head"><div class="section-label"><span class="label-mark label-mark-lime"></span> YOUR CODE UNIVERSE</div><span class="live-tag"><span></span> LIVE INDEX</span></div>
+        <div class="index-stat"><span id="snippet-total">9,403</span><span class="index-stat-unit">snippets indexed</span></div>
+        <p class="index-description">Search a curated set of Python implementations from libraries developers already trust.</p>
+        <div class="stat-rule"></div>
+        <div class="source-heading"><span>OPEN SOURCE COLLECTIONS</span><span>03</span></div>
+        <ul class="source-list">
+          <li><span class="source-symbol source-blue">R</span><span><strong>Requests</strong><small>HTTP for humans</small></span><span class="source-arrow">↗</span></li>
+          <li><span class="source-symbol source-orange">F</span><span><strong>Flask</strong><small>Lightweight web apps</small></span><span class="source-arrow">↗</span></li>
+          <li><span class="source-symbol source-violet">sk</span><span><strong>scikit-learn</strong><small>Machine learning tools</small></span><span class="source-arrow">↗</span></li>
+        </ul>
+        <div class="how-card">
+          <div class="how-icon" aria-hidden="true">✳</div>
+          <div><strong>Meaning meets code</strong><p>Semantic vectors and keyword ranking work together to find useful matches.</p></div>
+        </div>
+        <a class="notices-link" href="/licenses" target="_blank" rel="noopener noreferrer">View source &amp; license notices <span aria-hidden="true">↗</span></a>
+      </aside>
     </div>
-    <section id="results" class="results" aria-label="Search results"></section>
+
+    <footer class="page-footer">
+      <span>BUILT FOR THE WAY DEVELOPERS THINK <span class="footer-dot">✳</span></span>
+      <span>Semantic Code Search <span class="footer-separator">·</span> Search, learn, build.</span>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <span id="corpus-info">Local project search</span>
-    <span>Code snippets link to their source files.</span>
-    <a href="/licenses">Third-party notices</a>
-  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
-
