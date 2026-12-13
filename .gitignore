@@ -1,0 +1,10 @@
+venv/
+**/venv/
+__pycache__/
+*.py[cod]
+.env
+data/requests/
+data/flask/
+data/scikit-learn/
+data/code_snippets.json
+semantic-code-search/

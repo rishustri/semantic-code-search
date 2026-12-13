@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search a local collection of Python code snippets.">
+  <title>Semantic Code Search</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">&lt;/&gt;</div>
+    <div>
+      <p class="eyebrow">YOUR LOCAL CODE LIBRARY</p>
+      <h1>Semantic Code Search</h1>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <h2>Find code by describing what it does</h2>
+      <p>Search Python functions in the Requests, Flask, and scikit-learn repositories.</p>
+    </section>
+
+    <form id="search-form" class="search-form">
+      <label class="visually-hidden" for="query">Describe the code you need</label>
+      <input id="query" name="q" type="search" minlength="2" maxlength="300"
+        placeholder="For example: remove duplicates from a list" autocomplete="off" required>
+      <button id="search-button" type="submit">Search</button>
+    </form>
+    <p class="hint">Try: “loop through array elements” or “find the maximum value”.</p>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      Search is ready when the server starts.
+    </div>
+    <section id="results" class="results" aria-label="Search results"></section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="corpus-info">Local project search</span>
+    <span>Code snippets link to their source files.</span>
+    <a href="/licenses">Third-party notices</a>
+  </footer>
+</body>
+</html>
+
